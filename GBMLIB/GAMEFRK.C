@@ -1,7 +1,7 @@
 /*Game Freak*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#include "PLATFORM.H"
 #include "SHARED.H"
 #include "GAMEFRK.H"
 
@@ -92,7 +92,7 @@ void GFProc(int bank)
 	fread(romData, 1, bankSize, rom);
 
 	/*Try to search the bank for song table loader*/
-	/*Earlier version (Mario & Yoshi, Pokémon: Red/Blue/Yellow Version)*/
+	/*Earlier version (Mario & Yoshi, Pokï¿½mon: Red/Blue/Yellow Version)*/
 	for (i = 0; i < bankSize; i++)
 	{
 		if ((!memcmp(&romData[i], GFMagicBytesA, 3)) && foundTable != 1)
@@ -114,13 +114,13 @@ void GFProc(int bank)
 			printf("Found pointer to song table at address 0x%04x!\n", tablePtrLoc);
 			tableOffset = ReadLE16(&romData[tablePtrLoc - bankAmt]);
 			printf("Song table starts at 0x%04x...\n", tableOffset);
-			/*Multi-banked variant (Pokémon: Gold/Silver/Crystal Version)*/
+			/*Multi-banked variant (Pokï¿½mon: Gold/Silver/Crystal Version)*/
 			if (romData[i + 8] == 0x19)
 			{
 				printf("Detected version: 2 (multi-banked)\n");
 				format = 3;
 			}
-			/*Single-banked variant (Pokémon Pinball)*/
+			/*Single-banked variant (Pokï¿½mon Pinball)*/
 			else
 			{
 				printf("Detected version: 2 (single-banked)\n");
@@ -405,7 +405,7 @@ void GFsong2mid(int songNum, long ptrs[4])
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	midLength = 0x10000;

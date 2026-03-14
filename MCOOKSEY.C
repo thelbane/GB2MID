@@ -1,7 +1,13 @@
 /*Mark Cooksey*/
 #include <stdio.h>
 #include <string.h>
+#ifdef _WIN32
 #include <direct.h>
+#define MKDIR(path) _mkdir(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "MCOOKSEY.H"
 
@@ -526,7 +532,7 @@ void MCsong2mid(int songNum, long ptrs[], long nextPtr)
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	midLength = 0x10000;

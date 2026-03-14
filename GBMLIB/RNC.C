@@ -9,7 +9,13 @@
 #ifndef _WIN32
 #include <sys/stat.h>
 #else
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #define mkdir(name, mode) mkdir(name)
 #endif
 

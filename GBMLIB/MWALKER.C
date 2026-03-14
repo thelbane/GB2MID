@@ -2,7 +2,13 @@
 /*For Metal Walker, see TOSE.*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "MWALKER.H"
 
@@ -51,9 +57,9 @@ unsigned long seqList[500];
 unsigned long chanPts[3];
 int totalSeqs;
 
-unsigned static char* romData;
-unsigned static char* midData;
-unsigned static char* ctrlMidData;
+unsigned char* romData;
+unsigned char* midData;
+unsigned char* ctrlMidData;
 
 long midLength;
 
@@ -371,7 +377,7 @@ void MWsong2mid(int songNum, long ptrs[4], long nextPtr)
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	for (switchNum = 0; switchNum < 400; switchNum++)

@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "SHARED.H"
 
 #define bankSize 16384
 
@@ -12,7 +13,7 @@ FILE* cmp, * bin;
 char outfile[1000000];
 long cmpSize;
 long decmpSize;
-int endData;
+// int endData; // Using extern from SHARED.H
 int counter;
 unsigned int mask;
 unsigned int mask1;

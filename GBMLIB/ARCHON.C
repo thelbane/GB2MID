@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stddef.h>
+#include "PLATFORM.H"
 #include "ARCHON.H"
 
 #define bankSize 16384
@@ -121,7 +122,7 @@ void archOnsong2xm(int songNum, long songPtr)
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	xmLength = 0x40000;

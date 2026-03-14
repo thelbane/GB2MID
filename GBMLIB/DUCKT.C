@@ -1,7 +1,13 @@
 /*Capcom (early - DuckTales 1)*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "DUCKT.H"
 
@@ -129,7 +135,7 @@ void DuckProc(int bank)
 				if (romData[songPtr - bankAmt] == 0x0F || romData[songPtr - bankAmt] == 0x07)
 				{
 					printf("Song %i: 0x%04X\n", songNum, songPtr);
-					song2mid(songNum, songPtr);
+					Ducksong2mid(songNum, songPtr);
 				}
 				else
 				{

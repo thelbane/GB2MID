@@ -1,7 +1,7 @@
-/*Alberto José González*/
+/*Alberto Josï¿½ Gonzï¿½lez*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#include "PLATFORM.H"
 #include "SHARED.H"
 #include "AJG.H"
 

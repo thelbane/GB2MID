@@ -1,7 +1,13 @@
 /*GHX (Shin'en)*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "GHX.H"
 
@@ -183,7 +189,7 @@ void GHXsong2xm(int songNum, long info[4])
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	xmLength = 0x10000;

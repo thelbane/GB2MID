@@ -1,7 +1,13 @@
 /*AudioArts*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "AUDIOART.H"
 
@@ -180,7 +186,7 @@ void AAProc(int bank)
 		if (multiBanks != 0)
 		{
 			snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-			_mkdir(folderName);
+			MKDIR(folderName);
 		}
 
 		if (format == 1)

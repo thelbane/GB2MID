@@ -1,7 +1,13 @@
 /*Nova/Arc System Works*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "NOVA.H"
 
@@ -485,7 +491,7 @@ void Novasong2mid(int songNum, long ptr, int songBank)
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	midLength = 0x10000;

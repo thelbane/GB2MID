@@ -191,7 +191,7 @@ void TitusDecomp(unsigned char* compData, unsigned char* decompData, long compLe
 
 	}
 
-	return 0;
+	// return 0; // void function, no return value
 
 Method20E6:
 	/*CALL $2162*/

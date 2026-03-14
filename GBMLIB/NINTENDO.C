@@ -1,7 +1,13 @@
 /*Nintendo (Hirokazu Tanaka)*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "NINTENDO.H"
 
@@ -25,9 +31,9 @@ int highestSeq;
 int curVol;
 int endList = 0;
 int curStepTab[16];
-unsigned static char* romData;
-unsigned static char* midData;
-unsigned static char* ctrlMidData;
+unsigned char* romData;
+unsigned char* midData;
+unsigned char* ctrlMidData;
 unsigned long seqList[30];
 unsigned long patList[30];
 unsigned long songList[90];
@@ -401,7 +407,7 @@ void Nintsong2mid(int songNum, long ptrList[4], long speedPtr, int songTrans)
 	if (multiBanks != 0)
 	{
 		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
+		MKDIR(folderName);
 	}
 
 	midLength = 0x10000;

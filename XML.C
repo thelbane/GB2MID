@@ -25,7 +25,9 @@
 #endif
 
 #include <ctype.h>
+#if !defined(__APPLE__) && !defined(__MACH__)
 #include <malloc.h>
+#endif
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stdio.h>

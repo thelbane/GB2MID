@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "SHARED.H"
 #include "SQZDEC.H"
 
 #define bankSize 16384
@@ -130,7 +131,7 @@ void UnSQZ(unsigned char* compData, unsigned char* decompData, long compLength)
             if (dict_character != NULL)
                 free(dict_character);
             printf("ERROR: Insufficient memory!\n");
-            return (-2);
+            return; // void function, no return value
         }
 
         while ((k_pos < compLength) && (out_pos < decmpSize)) {
@@ -168,7 +169,7 @@ void UnSQZ(unsigned char* compData, unsigned char* decompData, long compLength)
                             free(dict_prefix);
                             free(dict_character);
                             printf("ERROR: Invalid file!\n");
-                            return (-1);
+                            return; // void function, no return value
                         }
                     }
                     dict_stack[i++] = tmp_k;
@@ -191,7 +192,7 @@ void UnSQZ(unsigned char* compData, unsigned char* decompData, long compLength)
                         {
                             free(dict_prefix);
                             free(dict_character);
-                            return (-1);
+                            return; // void function, no return value
                         }
                     }
                     dict_stack[i++] = tmp_k;

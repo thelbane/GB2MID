@@ -1,0 +1,25 @@
+# Build artifacts
+*.o
+*.obj
+*.pdb
+*.idb
+*.lib
+*.exe
+gb2mid
+
+# macOS sed backups
+*.bak
+
+# Test output
+test/
+*.mid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store

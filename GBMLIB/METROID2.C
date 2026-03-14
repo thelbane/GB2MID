@@ -1,7 +1,13 @@
 /*Nintendo (Ryohji Yoshitomi) (Metroid 2/Wario Land 1)*/
 #include <stdio.h>
 #include <string.h>
-#include <direct.h>
+#ifdef _WIN32
+#include "PLATFORM.H"
+#define MKDIR(path) MKDIR(path)
+#else
+#include <sys/stat.h>
+#define MKDIR(path) mkdir(path, 0755)
+#endif
 #include "SHARED.H"
 #include "METROID2.H"
 
